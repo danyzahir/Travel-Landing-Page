@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndoVenture - Premium Travel & Tour Landing Page</title>
+  <meta name="description"
+    content="Jelajahi keindahan Indonesia dengan paket tour premium IndoVenture. Pesan destinasi impianmu langsung via WhatsApp dengan mudah dan cepat.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#0f766e',     /* Teal-700 */
+              primaryHover: '#0d5e58',
+              secondary: '#ea580c',   /* Orange-600 */
+              secondaryHover: '#c2410c',
+              accent: '#eab308',      /* Yellow-500 */
+              sand: '#FAF7F0',        /* Body BG */
+              dark: '#0f172a',        /* Slate-900 */
+              muted: '#475569'        /* Slate-600 */
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-brand-sand text-brand-dark overflow-x-hidden">
+
+  <!-- BACKGROUND DECORATIONS (Blobs) -->
+  <div class="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-teal-300 blob-bg"></div>
+  <div class="absolute top-1/2 right-10 w-96 h-96 rounded-full bg-orange-200 blob-bg"></div>
+  <div class="absolute bottom-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-yellow-100 blob-bg"></div>
+
+  <!-- HEADER / NAVIGATION -->
+  <header
+    class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 shadow-sm transition duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="bg-brand-primary text-white p-2 rounded-xl shadow-md shadow-teal-700/20">
+            <i data-lucide="compass" class="w-6 h-6 animate-spin-slow"></i>
+          </div>
+          <span class="text-2xl font-bold text-brand-dark font-sans tracking-tight">
+            Indo<span class="text-brand-primary">Venture</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#" class="text-brand-dark font-medium hover:text-brand-primary transition">Beranda</a>
+          <a href="#destinasi" class="text-brand-muted font-medium hover:text-brand-primary transition">Destinasi</a>
+          <a href="#jadwal" class="text-brand-muted font-medium hover:text-brand-primary transition">Jadwal Trip</a>
+          <a href="#peta" class="text-brand-muted font-medium hover:text-brand-primary transition">Peta Wisata</a>
+        </nav>
+
+        <!-- Right CTA Button -->
+        <div class="hidden md:block">
+          <a href="https://wa.me/628123456789" target="_blank"
+            class="inline-flex items-center gap-2 bg-brand-primary text-white font-semibold px-5 py-2.5 rounded-full hover:bg-brand-primaryHover shadow-lg shadow-teal-700/10 hover:shadow-teal-700/20 transform hover:-translate-y-0.5 transition duration-200">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            Hubungi Kami
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-menu"
+            class="text-brand-dark hover:text-brand-primary p-2 focus:outline-none" aria-label="Toggle Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-nav-menu"
+      class="hidden md:hidden bg-white border-b border-slate-100 px-4 py-4 space-y-3 shadow-inner">
+      <a href="#"
+        class="block text-brand-dark font-medium py-2 hover:bg-slate-50 rounded-lg px-3 transition">Beranda</a>
+      <a href="#destinasi"
+        class="block text-brand-muted font-medium py-2 hover:bg-slate-50 rounded-lg px-3 transition">Destinasi</a>
+      <a href="#jadwal"
+        class="block text-brand-muted font-medium py-2 hover:bg-slate-50 rounded-lg px-3 transition">Jadwal Trip</a>
+      <a href="#peta" class="block text-brand-muted font-medium py-2 hover:bg-slate-50 rounded-lg px-3 transition">Peta
+        Wisata</a>
+      <hr class="border-slate-100 my-2">
+      <a href="https://wa.me/628123456789" target="_blank"
+        class="flex justify-center items-center gap-2 bg-brand-primary text-white font-semibold py-3 rounded-xl hover:bg-brand-primaryHover w-full transition">
+        <i data-lucide="message-square" class="w-4 h-4"></i>
+        Chat via WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section
+    class="relative h-[650px] md:h-[700px] flex items-center justify-center bg-slate-900 text-white overflow-hidden">
+    <!-- Unsplash Real High-Quality Image Background (Bromo) -->
+    <div class="absolute inset-0 z-0">
+      <img src="assets/img/image.png" alt="Wonderful Landscape"
+        class="w-full h-full object-cover object-center opacity-70 transform scale-105 duration-1000 animate-[pulse_8s_infinite_alternate]">
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center sm:px-6 lg:px-8">
+
+      <h1
+        class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight drop-shadow-md">
+        Jelajahi Keindahan <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Nusantara</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto mb-8 font-sans drop-shadow-sm font-light">
+        Nikmati petualangan tak terlupakan di destinasi terbaik Indonesia dengan kenyamanan layanan premium kelas dunia
+        kami.
+      </p>
+
+      <!-- Quick Contact Icons (Reference style: three small buttons below title) -->
+      <div class="flex justify-center gap-4 mb-10">
+        <a href="https://wa.me/628123456789" target="_blank"
+          class="w-12 h-12 flex items-center justify-center rounded-full bg-brand-secondary hover:bg-brand-secondaryHover text-white shadow-lg transform hover:scale-110 transition duration-300"
+          title="WhatsApp Admin">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </a>
+        <a href="mailto:info@indoventure.com"
+          class="w-12 h-12 flex items-center justify-center rounded-full bg-brand-primary hover:bg-brand-primaryHover text-white shadow-lg transform hover:scale-110 transition duration-300"
+          title="Kirim Email">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+        </a>
+        <a href="tel:+628123456789"
+          class="w-12 h-12 flex items-center justify-center rounded-full bg-brand-accent hover:bg-amber-600 text-slate-900 shadow-lg transform hover:scale-110 transition duration-300"
+          title="Telepon Kantor">
+          <i data-lucide="phone" class="w-5 h-5 text-brand-dark"></i>
+        </a>
+      </div>
+
+      <!-- Quick Search / Filter Bar -->
+      <div
+        class="glass-panel text-slate-800 p-4 rounded-2xl md:rounded-full max-w-4xl mx-auto shadow-2xl flex flex-col md:flex-row items-center gap-4 border border-white/20">
+        <div
+          class="flex items-center gap-3 w-full px-4 border-b md:border-b-0 md:border-r border-slate-200/60 pb-3 md:pb-0">
+          <i data-lucide="map-pin" class="w-5 h-5 text-brand-primary shrink-0"></i>
+          <div class="text-left w-full">
+            <label for="search-destination"
+              class="block text-[10px] uppercase font-bold text-slate-400">Destinasi</label>
+            <input type="text" id="search-destination" placeholder="Cari destinasi (cth: Bali, Bromo)..."
+              class="w-full bg-transparent outline-none text-slate-800 font-semibold placeholder-slate-400 text-sm">
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-3 w-full px-4 border-b md:border-b-0 md:border-r border-slate-200/60 pb-3 md:pb-0">
+          <i data-lucide="compass" class="w-5 h-5 text-brand-primary shrink-0"></i>
+          <div class="text-left w-full">
+            <label for="search-category" class="block text-[10px] uppercase font-bold text-slate-400">Kategori</label>
+            <select id="search-category"
+              class="w-full bg-transparent outline-none text-slate-800 font-semibold text-sm cursor-pointer">
+              <option value="all">Semua Wisata</option>
+              <option value="beach">Pantai & Laut</option>
+              <option value="mountain">Gunung & Alam</option>
+              <option value="cultural">Budaya & Sejarah</option>
+              <option value="culinary">Kuliner</option>
+            </select>
+          </div>
+        </div>
+        <button id="search-btn"
+          class="w-full md:w-auto bg-brand-primary hover:bg-brand-primaryHover text-white font-bold px-8 py-4 rounded-xl md:rounded-full transition duration-300 flex items-center justify-center gap-2 shadow-md shrink-0">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          Cari Paket
+        </button>
+      </div>
+    </div>
+
+    <!-- Curved Bottom Divider (Reference style: custom curved wave shape at bottom) -->
+    <div class="hero-curve">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path
+          d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
+          class="shape-fill"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- QUICK CATEGORIES BAR SECTION (Reference style: 5 circular menu items below the hero banner) -->
+  <section class="py-12 bg-brand-sand relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 justify-center">
+
+        <!-- Cat 1 -->
+        <a href="#destinasi"
+          onclick="document.getElementById('search-category').value='mountain'; document.getElementById('search-btn').click();"
+          class="flex flex-col items-center p-6 bg-white hover:bg-teal-50/50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transform hover:-translate-y-1 transition duration-300 group">
+          <div
+            class="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center text-brand-primary mb-4 group-hover:scale-110 transition duration-300">
+            <i data-lucide="mountain" class="w-7 h-7"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm tracking-tight text-center">Gunung & Alam</span>
+          <span class="text-[10px] text-slate-400 mt-1 uppercase font-semibold">Adventure</span>
+        </a>
+
+        <!-- Cat 2 -->
+        <a href="#destinasi"
+          onclick="document.getElementById('search-category').value='beach'; document.getElementById('search-btn').click();"
+          class="flex flex-col items-center p-6 bg-white hover:bg-teal-50/50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transform hover:-translate-y-1 transition duration-300 group">
+          <div
+            class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center text-brand-secondary mb-4 group-hover:scale-110 transition duration-300">
+            <i data-lucide="waves" class="w-7 h-7"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm tracking-tight text-center">Pantai & Laut</span>
+          <span class="text-[10px] text-slate-400 mt-1 uppercase font-semibold">Leisure</span>
+        </a>
+
+        <!-- Cat 3 -->
+        <a href="#destinasi"
+          onclick="document.getElementById('search-category').value='cultural'; document.getElementById('search-btn').click();"
+          class="flex flex-col items-center p-6 bg-white hover:bg-teal-50/50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transform hover:-translate-y-1 transition duration-300 group">
+          <div
+            class="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 mb-4 group-hover:scale-110 transition duration-300">
+            <i data-lucide="landmark" class="w-7 h-7"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm tracking-tight text-center">Budaya & Sejarah</span>
+          <span class="text-[10px] text-slate-400 mt-1 uppercase font-semibold">Heritage</span>
+        </a>
+
+        <!-- Cat 4 -->
+        <a href="#destinasi"
+          onclick="document.getElementById('search-category').value='culinary'; document.getElementById('search-btn').click();"
+          class="flex flex-col items-center p-6 bg-white hover:bg-teal-50/50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transform hover:-translate-y-1 transition duration-300 group">
+          <div
+            class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 mb-4 group-hover:scale-110 transition duration-300">
+            <i data-lucide="utensils" class="w-7 h-7"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm tracking-tight text-center">Kuliner Nusantara</span>
+          <span class="text-[10px] text-slate-400 mt-1 uppercase font-semibold">Tastes</span>
+        </a>
+
+        <!-- Cat 5 -->
+        <a href="https://wa.me/628123456789?text=Halo%20Admin%2C%20saya%20tertarik%20untuk%20membuat%20rencana%20perjalanan%20custom%20sendiri.%20Bisa%20dibantu%3F"
+          target="_blank"
+          class="flex flex-col items-center p-6 bg-white hover:bg-teal-50/50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transform hover:-translate-y-1 transition duration-300 group col-span-2 md:col-span-1">
+          <div
+            class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mb-4 group-hover:scale-110 transition duration-300">
+            <i data-lucide="route" class="w-7 h-7"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm tracking-tight text-center">Rencana Custom</span>
+          <span class="text-[10px] text-slate-400 mt-1 uppercase font-semibold">Custom Trip</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED TOUR PACKAGES SECTION (Reference style: "Actualités" with 1 big card on left and 3 side rows on right) -->
+  <section id="destinasi" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-brand-secondary font-bold text-sm uppercase tracking-wider">Destinasi Terpopuler</span>
+          <h2 class="text-3xl md:text-5xl font-bold mt-2 text-brand-dark">Rekomendasi Paket Wisata</h2>
+        </div>
+        <a href="#jadwal"
+          class="mt-4 md:mt-0 inline-flex items-center gap-2 bg-brand-dark text-white font-bold px-6 py-3 rounded-full hover:bg-brand-primary transition duration-300">
+          Lihat Semua Jadwal
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Grid layout like Leychert's Actualités -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Big Highlighted Destination Card (1/2 width or 7/12 layout) -->
+        <div class="lg:col-span-7 package-card" data-title="Bali Paradise Gateway & Nusa Dua Resort"
+          data-category="beach">
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100/80 group hover:shadow-2xl transition duration-300">
+            <!-- Photo (Real Unsplash image) -->
+            <div class="relative h-[320px] md:h-[400px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
+                alt="Bali Temple and Beach Resort"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+              <!-- Category Badge (Red block style like reference) -->
+              <span
+                class="absolute top-6 left-6 bg-brand-secondary text-white font-bold text-xs uppercase px-4 py-2 rounded-lg tracking-wider shadow-md">
+                Terpopuler (Best Seller)
+              </span>
+            </div>
+
+            <div class="p-8">
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-sm font-semibold text-brand-primary flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  5 Hari 4 Malam
+                </span>
+                <span class="text-2xl font-bold text-slate-900">Rp 5.950.000<span
+                    class="text-xs text-slate-400 font-normal">/pax</span></span>
+              </div>
+              <h3 class="text-2xl font-bold text-brand-dark mb-3">Bali Paradise Gateway & Nusa Dua Resort</h3>
+              <p class="text-brand-muted text-sm leading-relaxed mb-6">
+                Nikmati eksotisme Pulau Dewata Bali! Mulai dari kemegahan Pura Uluwatu, sunset romantis di Pantai
+                Jimbaran, watersport seru di Tanjung Benoa, hingga kenyamanan menginap di resort bintang 5 pilihan di
+                Nusa Dua.
+              </p>
+
+              <div class="flex flex-wrap gap-3 items-center justify-between pt-6 border-t border-slate-100">
+                <div class="flex gap-2">
+                  <span
+                    class="bg-teal-50 text-brand-primary px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1">
+                    <i data-lucide="hotel" class="w-3.5 h-3.5"></i> Hotel Bintang 5
+                  </span>
+                  <span
+                    class="bg-teal-50 text-brand-primary px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1">
+                    <i data-lucide="utensils-cross" class="w-3.5 h-3.5"></i> Tiket Masuk & Makan
+                  </span>
+                </div>
+                <button onclick="bookPackageViaWA('Bali Paradise Gateway & Nusa Dua Resort', 'Rp 5.950.000')"
+                  class="inline-flex items-center gap-2 bg-brand-primary text-white font-bold px-6 py-3 rounded-xl hover:bg-brand-primaryHover transition transform hover:-translate-y-0.5 shadow-lg shadow-teal-700/10">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                  Pesan via WA
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Vertical list of 3 side destinations (5/12 layout) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+
+          <!-- Package Row 1 -->
+          <div
+            class="bg-white p-5 rounded-2xl border border-slate-100 hover:border-brand-primary/20 shadow-sm hover:shadow-md transition duration-300 flex flex-col sm:flex-row gap-5 package-card"
+            data-title="Raja Ampat Island Paradise Explorer" data-category="beach">
+            <div class="sm:w-1/3 h-[140px] rounded-xl overflow-hidden shrink-0 relative">
+              <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=300&q=80"
+                alt="Raja Ampat Wayag" class="w-full h-full object-cover">
+              <span
+                class="absolute top-2 left-2 bg-brand-secondary text-white font-bold text-[8px] uppercase px-2 py-1 rounded">
+                Bahari
+              </span>
+            </div>
+            <div class="flex flex-col justify-between py-1 w-full">
+              <div>
+                <h4
+                  class="font-bold text-slate-800 text-lg leading-tight mb-2 hover:text-brand-primary transition cursor-pointer"
+                  onclick="bookPackageViaWA('Raja Ampat Island Paradise Explorer', 'Rp 14.500.000')">
+                  Raja Ampat Island Paradise Explorer
+                </h4>
+                <p class="text-xs text-brand-muted line-clamp-2">
+                  Menjelajahi gugusan karang Wayag, snorkeling bersama hiu jinak di desa wisata, dan menikmati keindahan
+                  terumbu karang terbaik dunia.
+                </p>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-50">
+                <span class="text-sm font-bold text-brand-primary">Rp 14.500.000</span>
+                <button onclick="bookPackageViaWA('Raja Ampat Island Paradise Explorer', 'Rp 14.500.000')"
+                  class="text-xs text-brand-secondary hover:text-brand-secondaryHover font-bold flex items-center gap-1 transition">
+                  Pesan Sekarang
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Row 2 -->
+          <div
+            class="bg-white p-5 rounded-2xl border border-slate-100 hover:border-brand-primary/20 shadow-sm hover:shadow-md transition duration-300 flex flex-col sm:flex-row gap-5 package-card"
+            data-title="Bromo Sunrise & Ijen Blue Fire Adventure" data-category="mountain">
+            <div class="sm:w-1/3 h-[140px] rounded-xl overflow-hidden shrink-0 relative">
+              <img src="https://images.unsplash.com/photo-1626244661279-b25d00def4b2?auto=format&fit=crop&w=300&q=80"
+                alt="Mount Bromo" class="w-full h-full object-cover">
+              <span
+                class="absolute top-2 left-2 bg-brand-secondary text-white font-bold text-[8px] uppercase px-2 py-1 rounded">
+                Gunung
+              </span>
+            </div>
+            <div class="flex flex-col justify-between py-1 w-full">
+              <div>
+                <h4
+                  class="font-bold text-slate-800 text-lg leading-tight mb-2 hover:text-brand-primary transition cursor-pointer"
+                  onclick="bookPackageViaWA('Bromo Sunrise & Ijen Blue Fire Adventure', 'Rp 2.850.000')">
+                  Bromo Sunrise & Ijen Blue Fire Adventure
+                </h4>
+                <p class="text-xs text-brand-muted line-clamp-2">
+                  Menyaksikan kemegahan sunrise Bromo menggunakan Jeep 4x4, menaiki kawah aktif, dan mendaki Kawah Ijen
+                  untuk menyaksikan fenomena Blue Fire.
+                </p>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-50">
+                <span class="text-sm font-bold text-brand-primary">Rp 2.850.000</span>
+                <button onclick="bookPackageViaWA('Bromo Sunrise & Ijen Blue Fire Adventure', 'Rp 2.850.000')"
+                  class="text-xs text-brand-secondary hover:text-brand-secondaryHover font-bold flex items-center gap-1 transition">
+                  Pesan Sekarang
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Row 3 -->
+          <div
+            class="bg-white p-5 rounded-2xl border border-slate-100 hover:border-brand-primary/20 shadow-sm hover:shadow-md transition duration-300 flex flex-col sm:flex-row gap-5 package-card"
+            data-title="Komodo Sailing Trip Liveaboard" data-category="beach">
+            <div class="sm:w-1/3 h-[140px] rounded-xl overflow-hidden shrink-0 relative">
+              <img src="https://images.unsplash.com/photo-1608958416624-9b5db2e666ce?auto=format&fit=crop&w=300&q=80"
+                alt="Komodo Island" class="w-full h-full object-cover">
+              <span
+                class="absolute top-2 left-2 bg-brand-secondary text-white font-bold text-[8px] uppercase px-2 py-1 rounded">
+                Sailing
+              </span>
+            </div>
+            <div class="flex flex-col justify-between py-1 w-full">
+              <div>
+                <h4
+                  class="font-bold text-slate-800 text-lg leading-tight mb-2 hover:text-brand-primary transition cursor-pointer"
+                  onclick="bookPackageViaWA('Komodo Sailing Trip Liveaboard', 'Rp 6.200.000')">
+                  Komodo Sailing Trip Liveaboard
+                </h4>
+                <p class="text-xs text-brand-muted line-clamp-2">
+                  Petualangan berlayar (sailing) menggunakan kapal Phinisi premium. Mengunjungi Pulau Padar, Pantai
+                  Pink, dan berfoto dekat dengan Komodo Dragon.
+                </p>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-50">
+                <span class="text-sm font-bold text-brand-primary">Rp 6.200.000</span>
+                <button onclick="bookPackageViaWA('Komodo Sailing Trip Liveaboard', 'Rp 6.200.000')"
+                  class="text-xs text-brand-secondary hover:text-brand-secondaryHover font-bold flex items-center gap-1 transition">
+                  Pesan Sekarang
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- UPCOMING SCHEDULED GROUP TRIPS (Reference style: "Agenda" layout with title/desc on left and horizontal slider on right) -->
+  <section id="jadwal" class="py-16 bg-brand-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Left Side: Title & Buttons (Like Agenda left block) -->
+        <div class="lg:col-span-4 pr-0 lg:pr-8">
+          <span class="text-brand-primary font-bold text-sm uppercase tracking-wider flex items-center gap-1.5 mb-2">
+            <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+            Open Trip Terdekat
+          </span>
+          <h2 class="text-3xl md:text-5xl font-bold text-brand-dark leading-tight mb-4">
+            Jadwal Open Trip Terdekat
+          </h2>
+          <p class="text-brand-muted text-sm mb-8 leading-relaxed">
+            Bergabunglah dengan grup open trip terjadwal kami untuk menghemat biaya perjalanan tanpa mengurangi
+            kenyamanan liburan Anda. Kuota terbatas!
+          </p>
+
+          <!-- Slider Navigation Arrows (Leychert circle arrows style) -->
+          <div class="flex items-center gap-4">
+            <button id="carousel-prev"
+              class="w-12 h-12 rounded-full bg-brand-dark text-white hover:bg-brand-primary flex items-center justify-center transition shadow-md focus:outline-none"
+              aria-label="Previous Slide">
+              <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <button id="carousel-next"
+              class="w-12 h-12 rounded-full bg-brand-dark text-white hover:bg-brand-primary flex items-center justify-center transition shadow-md focus:outline-none"
+              aria-label="Next Slide">
+              <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Horizontal Carousel with cards -->
+        <div class="lg:col-span-8 overflow-hidden relative py-4">
+          <div class="carousel-container flex gap-6">
+
+            <!-- Slide 1 -->
+            <div
+              class="carousel-card w-[290px] md:w-[320px] bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition duration-300 shrink-0"
+              data-title="Yogyakarta Cultural & Heritage Trip" data-category="cultural">
+              <div class="h-44 relative">
+                <img src="https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=400&q=80"
+                  alt="Yogyakarta Prambanan" class="w-full h-full object-cover">
+                <span
+                  class="absolute top-3 left-3 bg-brand-primary text-white font-bold text-[10px] px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  15 JULI 2026
+                </span>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-lg mb-2">Yogyakarta Cultural & Heritage Trip</h4>
+                <p class="text-xs text-brand-muted mb-4 line-clamp-2">Mengunjungi Candi Borobudur, Keraton Jogja,
+                  berburu kuliner Gudeg, dan menyusuri jalanan Malioboro.</p>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Mulai Dari</span>
+                    <span class="font-bold text-brand-primary text-base">Rp 1.450.000</span>
+                  </div>
+                  <button
+                    onclick="bookPackageViaWA('Yogyakarta Cultural & Heritage Trip - Open Trip 15 Juli 2026', 'Rp 1.450.000')"
+                    class="bg-brand-secondary hover:bg-brand-secondaryHover text-white font-bold py-2 px-4 rounded-xl text-xs transition">
+                    Ikut Trip
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div
+              class="carousel-card w-[290px] md:w-[320px] bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition duration-300 shrink-0"
+              data-title="Nusa Penida Exotic Escape" data-category="beach">
+              <div class="h-44 relative">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=400&q=80"
+                  alt="Kelingking Beach Nusa Penida" class="w-full h-full object-cover">
+                <span
+                  class="absolute top-3 left-3 bg-brand-primary text-white font-bold text-[10px] px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  20 JULI 2026
+                </span>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-lg mb-2">Nusa Penida Exotic Escape</h4>
+                <p class="text-xs text-brand-muted mb-4 line-clamp-2">Jelajahi Pantai Kelingking yang ikonis, Diamond
+                  Beach, Angel Billabong, serta snorkeling melihat Pari Manta.</p>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Mulai Dari</span>
+                    <span class="font-bold text-brand-primary text-base">Rp 2.100.000</span>
+                  </div>
+                  <button
+                    onclick="bookPackageViaWA('Nusa Penida Exotic Escape - Open Trip 20 Juli 2026', 'Rp 2.100.000')"
+                    class="bg-brand-secondary hover:bg-brand-secondaryHover text-white font-bold py-2 px-4 rounded-xl text-xs transition">
+                    Ikut Trip
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div
+              class="carousel-card w-[290px] md:w-[320px] bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition duration-300 shrink-0"
+              data-title="Mount Bromo Milky Way Expedition" data-category="mountain">
+              <div class="h-44 relative">
+                <img src="https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=400&q=80"
+                  alt="Bromo Volcano Landscape" class="w-full h-full object-cover">
+                <span
+                  class="absolute top-3 left-3 bg-brand-primary text-white font-bold text-[10px] px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  28 JULI 2026
+                </span>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-lg mb-2">Mount Bromo Milky Way Expedition</h4>
+                <p class="text-xs text-brand-muted mb-4 line-clamp-2">Berburu foto rasi bintang Milky Way malam hari,
+                  disusul keindahan golden sunrise, dan menjelajahi lautan pasir.</p>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Mulai Dari</span>
+                    <span class="font-bold text-brand-primary text-base">Rp 1.150.000</span>
+                  </div>
+                  <button
+                    onclick="bookPackageViaWA('Mount Bromo Milky Way Expedition - Open Trip 28 Juli 2026', 'Rp 1.150.000')"
+                    class="bg-brand-secondary hover:bg-brand-secondaryHover text-white font-bold py-2 px-4 rounded-xl text-xs transition">
+                    Ikut Trip
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div
+              class="carousel-card w-[290px] md:w-[320px] bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition duration-300 shrink-0"
+              data-title="Lombok & Gili Island Explorer" data-category="beach">
+              <div class="h-44 relative">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=80"
+                  alt="Gili Trawangan Island" class="w-full h-full object-cover">
+                <span
+                  class="absolute top-3 left-3 bg-brand-primary text-white font-bold text-[10px] px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  05 AGUSTUS 2026
+                </span>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-lg mb-2">Lombok & Gili Island Explorer</h4>
+                <p class="text-xs text-brand-muted mb-4 line-clamp-2">Menikmati tenangnya Gili Trawangan tanpa kendaraan
+                  bermotor, snorkeling, dan mendaki bukit pasir Sembalun.</p>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <div>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Mulai Dari</span>
+                    <span class="font-bold text-brand-primary text-base">Rp 3.300.000</span>
+                  </div>
+                  <button
+                    onclick="bookPackageViaWA('Lombok & Gili Island Explorer - Open Trip 05 Agustus 2026', 'Rp 3.300.000')"
+                    class="bg-brand-secondary hover:bg-brand-secondaryHover text-white font-bold py-2 px-4 rounded-xl text-xs transition">
+                    Ikut Trip
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TERRITORY MAP SECTION (Reference style: "Le Territoire" dark block with vector map & tooltip pins) -->
+  <section id="peta" class="py-16 bg-brand-dark text-white relative overflow-hidden">
+
+    <!-- Subtle Background overlay -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-teal-950/20 via-brand-dark to-brand-dark pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div id="map-section" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative">
+
+        <!-- Left Side: Text Details (Like Le Territoire left block) -->
+        <div class="lg:col-span-4 pr-0 lg:pr-6">
+          <span class="text-brand-secondary font-bold text-sm uppercase tracking-wider">Jelajahi Lewat Peta</span>
+          <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-6 text-white leading-tight">
+            Peta Destinasi Nusantara
+          </h2>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Klik dan arahkan kursor Anda ke pin lokasi di peta Indonesia interaktif kami untuk melihat detail paket
+            perjalanan premium yang kami tawarkan langsung di pulau bersangkutan.
+          </p>
+          <p class="text-slate-400 text-xs leading-relaxed mb-8">
+            Setiap pin mewakili satu klaster trip khusus (Sumatera, Jawa-Yogyakarta, Bali-Lombok, NTT-Komodo,
+            Sulawesi-Bunaken, dan Papua-Raja Ampat).
+          </p>
+
+          <a href="https://wa.me/628123456789?text=Halo%20Admin%2C%20saya%20ingin%20berkonsultasi%20mengenai%20rute%20perjalanan%20saya%20di%20Indonesia."
+            target="_blank"
+            class="inline-flex items-center gap-2 bg-brand-secondary hover:bg-brand-secondaryHover text-white font-bold px-6 py-3.5 rounded-full transition duration-300 shadow-lg shadow-orange-600/20">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            Konsultasi Rute Custom
+          </a>
+        </div>
+
+        <!-- Right Side: Beautiful SVG Vector Map of Indonesia with interactive glowing pulse pins -->
+        <div
+          class="lg:col-span-8 relative flex items-center justify-center min-h-[300px] md:min-h-[420px] bg-slate-900/40 rounded-3xl border border-slate-800 p-6 md:p-10 shadow-inner">
+
+          <!-- Custom Vector Indonesia SVG -->
+          <svg class="w-full h-auto max-w-[650px]" viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg">
+            <g id="indonesia-islands">
+              <!-- Sumatra Island Silhouette -->
+              <path class="map-island" d="M120,100 L180,180 L250,220 L300,260 L280,270 L240,250 L160,170 L100,120 Z" />
+              <!-- Java Island Silhouette -->
+              <path class="map-island" d="M290,295 L400,310 L480,315 L510,317 L510,325 L450,325 L380,320 L290,305 Z" />
+              <!-- Kalimantan (Borneo) Island Silhouette -->
+              <path class="map-island" d="M350,150 L420,130 L490,160 L490,220 L450,255 L380,250 L340,220 L340,170 Z" />
+              <!-- Sulawesi Island Silhouette -->
+              <path class="map-island" d="M530,160 L590,165 L570,195 L610,215 L590,230 L550,225 L540,200 L515,190 Z" />
+              <!-- Bali & Lombok & Sumbawa Island Silhouettes -->
+              <path class="map-island" d="M515,325 L525,326 L535,327 L545,328 L540,332 L513,330 Z" />
+              <!-- Flores & Komodo Island Silhouettes -->
+              <path class="map-island" d="M555,328 L630,330 L630,335 L555,334 Z" />
+              <!-- Maluku Islands Silhouettes -->
+              <path class="map-island" d="M630,190 L650,210 L635,230 L660,250 L630,270 Z" />
+              <!-- West Papua & Papua Island Silhouette -->
+              <path class="map-island" d="M700,220 L750,200 L850,220 L870,270 L830,275 L760,260 L730,270 L680,240 Z" />
+            </g>
+
+            <!-- Map Labels for aesthetic -->
+            <text x="140" y="80" fill="#64748b" font-size="12" font-weight="bold">SUMATERA</text>
+            <text x="380" y="340" fill="#64748b" font-size="12" font-weight="bold">JAWA</text>
+            <text x="390" y="115" fill="#64748b" font-size="12" font-weight="bold">KALIMANTAN</text>
+            <text x="590" y="145" fill="#64748b" font-size="12" font-weight="bold">SULAWESI</text>
+            <text x="525" y="352" fill="#64748b" font-size="10" font-weight="bold">BALI & LOMBOK</text>
+            <text x="640" y="352" fill="#64748b" font-size="10" font-weight="bold">KOMODO</text>
+            <text x="790" y="180" fill="#64748b" font-size="12" font-weight="bold">PAPUA</text>
+
+            <!-- Pins (glowing circles + locator icon shapes) -->
+
+            <!-- Pin 1: Medan / Lake Toba (Sumatra) -->
+            <g class="map-pin cursor-pointer" data-title="Danau Toba Scenic & Heritage"
+              data-desc="Nikmati pesona danau vulkanik terbesar di dunia, pulau Samosir, dan rumah adat suku Batak."
+              data-price="Rp 3.850.000" data-package="toba" transform="translate(145, 140)">
+              <circle cx="0" cy="0" r="10" fill="#ea580c" opacity="0.4" class="animate-ping" />
+              <circle cx="0" cy="0" r="6" fill="#ea580c" class="glow-pin" />
+              <path d="M-6,-15 L6,-15 L0,-25 Z" fill="#ea580c" />
+            </g>
+
+            <!-- Pin 2: Yogyakarta (Java) -->
+            <g class="map-pin cursor-pointer" data-title="Yogyakarta Cultural & Heritage Trip"
+              data-desc="Kunjungi Candi Borobudur yang megah, jalan Malioboro, Keraton, dan kuliner tradisional khas."
+              data-price="Rp 1.450.000" data-package="jogja" transform="translate(370, 310)">
+              <circle cx="0" cy="0" r="10" fill="#ea580c" opacity="0.4" class="animate-ping" />
+              <circle cx="0" cy="0" r="6" fill="#ea580c" class="glow-pin" />
+              <path d="M-6,-15 L6,-15 L0,-25 Z" fill="#ea580c" />
+            </g>
+
+            <!-- Pin 3: Bali (Nusa Dua / Kelingking) -->
+            <g class="map-pin cursor-pointer" data-title="Bali Paradise Gateway & Nusa Dua"
+              data-desc="Resort premium di Nusa Dua, Pantai Jimbaran, Pura Uluwatu, dan tebing Nusa Penida."
+              data-price="Rp 5.950.000" data-package="bali" transform="translate(520, 327)">
+              <circle cx="0" cy="0" r="12" fill="#ea580c" opacity="0.5" class="animate-ping" />
+              <circle cx="0" cy="0" r="7" fill="#ea580c" class="glow-pin" />
+              <path d="M-6,-15 L6,-15 L0,-25 Z" fill="#ea580c" />
+            </g>
+
+            <!-- Pin 4: Bromo (East Java) -->
+            <g class="map-pin cursor-pointer" data-title="Bromo Sunrise & Ijen Adventure"
+              data-desc="Menyaksikan matahari terbit spektakuler di Bromo dengan jeep 4x4 dan mendaki kawah api biru Ijen."
+              data-price="Rp 2.850.000" data-package="bromo" transform="translate(465, 318)">
+              <circle cx="0" cy="0" r="10" fill="#ea580c" opacity="0.4" class="animate-ping" />
+              <circle cx="0" cy="0" r="6" fill="#ea580c" class="glow-pin" />
+              <path d="M-6,-15 L6,-15 L0,-25 Z" fill="#ea580c" />
+            </g>
+
+            <!-- Pin 5: Komodo Island (Flores/NTT) -->
+            <g class="map-pin cursor-pointer" data-title="Komodo Sailing Trip Liveaboard"
+              data-desc="Sailing kapal Phinisi mewah, mendaki Pulau Padar, trekking melihat komodo, Pantai Pink."
+              data-price="Rp 6.200.000" data-package="komodo" transform="translate(585, 331)">
+              <circle cx="0" cy="0" r="12" fill="#ea580c" opacity="0.5" class="animate-ping" />
+              <circle cx="0" cy="0" r="7" fill="#ea580c" class="glow-pin" />
+              <path d="M-6,-15 L6,-15 L0,-25 Z" fill="#ea580c" />
+            </g>
+
+            <!-- Pin 6: Raja Ampat (Papua) -->
+            <g class="map-pin cursor-pointer" data-title="Raja Ampat Island Explorer"
+              data-desc="Menjelajahi surga laut terindah di dunia, gugusan pulau karang Wayag, snorkeling bareng hiu."
+              data-price="Rp 14.500.000" data-package="rajaampat" transform="translate(740, 215)">
+              <circle cx="0" cy="0" r="12" fill="#ea580c" opacity="0.5" class="animate-ping" />
+              <circle cx="0" cy="0" r="7" fill="#ea580c" class="glow-pin" />
+              <path d="M-6,-15 L6,-15 L0,-25 Z" fill="#ea580c" />
+            </g>
+          </svg>
+
+          <!-- DYNAMIC TOOLTIP CONTAINER (Controlled by JS based on map hover/clicks) -->
+          <div id="map-tooltip"
+            class="absolute bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-100/90 w-[225px] hidden z-30 transition-opacity duration-200 pointer-events-auto">
+            <!-- Content dynamically generated by main.js -->
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / VALUE PROPOSITION SECTION -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Value Props (Icons and text) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Prop 1 -->
+        <div class="flex items-start gap-4 p-6 rounded-2xl bg-brand-sand/50 border border-slate-100">
+          <div class="bg-teal-100 text-brand-primary p-3.5 rounded-xl shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-brand-dark mb-1.5">Layanan Terpercaya & Aman</h3>
+            <p class="text-brand-muted text-xs leading-relaxed">
+              Kami adalah agen perjalanan resmi berizin dengan ribuan klien puas sejak tahun 2018. Liburan Anda dijamin
+              aman 100%.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prop 2 -->
+        <div class="flex items-start gap-4 p-6 rounded-2xl bg-brand-sand/50 border border-slate-100">
+          <div class="bg-orange-100 text-brand-secondary p-3.5 rounded-xl shrink-0">
+            <i data-lucide="wallet" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-brand-dark mb-1.5">Harga Terbaik & Transparan</h3>
+            <p class="text-brand-muted text-xs leading-relaxed">
+              Semua biaya tercantum jelas tanpa tambahan biaya tersembunyi. Dapatkan harga terbaik dengan kualitas
+              premium.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prop 3 -->
+        <div class="flex items-start gap-4 p-6 rounded-2xl bg-brand-sand/50 border border-slate-100">
+          <div class="bg-amber-100 text-brand-accent p-3.5 rounded-xl shrink-0">
+            <i data-lucide="award" class="w-6 h-6 text-amber-700"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-brand-dark mb-1.5">Fasilitas Hotel & Transport Kelas Satu</h3>
+            <p class="text-brand-muted text-xs leading-relaxed">
+              Kami bermitra dengan jaringan hotel bintang 4/5 pilihan serta armada kendaraan prima demi kenyamanan
+              maksimal perjalanan Anda.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER (Reference layout: Logo, address details, hours, and mini-map) -->
+  <footer class="bg-brand-dark text-slate-300 pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Top footer area grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+
+        <!-- Left: Logo & Bio (4/12 width) -->
+        <div class="md:col-span-4 space-y-4">
+          <a href="#" class="flex items-center gap-2.5">
+            <div class="bg-brand-primary text-white p-2 rounded-xl">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <span class="text-2xl font-bold text-white tracking-tight">
+              Indo<span class="text-brand-primary">Venture</span>
+            </span>
+          </a>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Menyediakan petualangan wisata premium di Indonesia. Dari keindahan terumbu karang laut dalam hingga puncak
+            gunung api berapi yang megah.
+          </p>
+          <div class="flex gap-3 pt-2">
+            <a href="#"
+              class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brand-primary text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#"
+              class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brand-primary text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#"
+              class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brand-primary text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center: Mairie de Leychert style Address/Contact info (4/12 width) -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider border-b border-slate-800 pb-2">Hubungi
+            Kantor Kami</h4>
+          <ul class="space-y-3 text-xs">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brand-secondary shrink-0 mt-0.5"></i>
+              <span>Gedung IndoVenture Lt. 3, Jl. MH Thamrin No. 12, Menteng, Jakarta Pusat, 10310</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="phone-call" class="w-4 h-4 text-brand-primary shrink-0"></i>
+              <a href="tel:+628123456789" class="hover:text-brand-primary transition">+62 812-3456-789 (Hunting)</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-primary shrink-0"></i>
+              <a href="mailto:info@indoventure.com" class="hover:text-brand-primary transition">info@indoventure.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Horaires d'Ouverture & Region Map layout (4/12 width) -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider border-b border-slate-800 pb-2">Jam
+            Operasional & Lokasi</h4>
+          <div class="space-y-3">
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Senin - Jumat:</span>
+              <span class="font-semibold text-slate-200">08:00 - 17:00 WIB</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Sabtu:</span>
+              <span class="font-semibold text-slate-200">09:00 - 14:00 WIB</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Minggu & Hari Libur:</span>
+              <span class="font-semibold text-teal-400">Tutup (WhatsApp Tetap Aktif)</span>
+            </div>
+
+            <!-- Mini Regional Map graphic representation (Leychert footer map style) -->
+            <div
+              class="mt-4 h-24 bg-slate-800 rounded-xl overflow-hidden relative flex items-center justify-center border border-slate-700">
+              <div
+                class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=300&q=50')] bg-cover">
+              </div>
+              <div class="relative flex flex-col items-center gap-1">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-secondary animate-bounce"></i>
+                <span class="text-[10px] text-white font-bold uppercase tracking-wider">Jakarta Pusat, Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom footer bar -->
+      <div
+        class="border-t border-slate-800 pt-8 mt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+        <p>&copy; 2026 IndoVenture Travel Agency. Hak Cipta Dilindungi.</p>
+        <div class="flex gap-4 mt-4 sm:mt-0">
+          <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
+          <span>&middot;</span>
+          <a href="#" class="hover:text-white transition">Syarat & Ketentuan</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Core Javascript -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
